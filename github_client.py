@@ -11,9 +11,8 @@ def post_comment(owner: str, repo: str, pr_number: int, body: str):
     requests.post(url, json={"body": body}, headers=HEADERS)
 
 def post_review(owner: str, repo: str, pr_number: int, body: str, verdict: str):
-    url = f"https://api.github.com/repos/{owner}/{repo}/pulls/{pr_number}/reviews"
-    event = "REQUEST_CHANGES" if verdict == "REQUEST_CHANGES" else "APPROVE"
-    requests.post(url, json={"body": body, "event": event}, headers=HEADERS)
+    url = f"https://api.github.com/repos/{owner}/{repo}/issues/{pr_number}/comments"
+    requests.post(url, json={"body": body}, headers=HEADERS)
 
 def set_commit_status(owner: str, repo: str, sha: str, verdict: str):
     url = f"https://api.github.com/repos/{owner}/{repo}/statuses/{sha}"
